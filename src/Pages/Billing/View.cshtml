@@ -1,0 +1,9 @@
+@page "{id:int}"
+@model InvoiceViewModel
+<h1 class="h3">Invoice @Model.I.Id</h1>
+<p>@Model.I.CreatedAt.ToString("g")<br>Customer: @Model.I.Customer<br>Billed by: @Model.I.CreatedBy</p>
+<table class="table"><tr><th>Medicine</th><th>Qty</th><th>Price</th><th class="text-end">Line total</th></tr>
+@foreach (var l in Model.I.Lines) { <tr><td>@l.Name</td><td>@l.Quantity</td><td>@l.UnitPrice.ToString("0.00")</td><td class="text-end">@l.LineTotal.ToString("0.00")</td></tr> }
+</table>
+<p class="text-end">Subtotal: @Model.I.Subtotal.ToString("0.00")<br>Tax: @Model.I.Tax.ToString("0.00")<br><strong>Grand total: @Model.I.Total.ToString("0.00")</strong></p>
+<button class="btn btn-outline-success d-print-none" data-print>Print invoice</button>

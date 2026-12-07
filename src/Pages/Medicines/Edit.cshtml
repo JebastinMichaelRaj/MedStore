@@ -1,0 +1,13 @@
+@page "{id:int?}"
+@model MedicineEditModel
+<h1 class="h3">Medicine details</h1>
+<form method="post" class="col-md-7"><div asp-validation-summary="All" class="text-danger"></div>
+@foreach (var f in new[] { "Name", "GenericName", "Category", "BatchNumber", "Manufacturer", "Quantity", "UnitPrice", "ReorderLevel", "ExpiryDate" }) {
+<div class="mb-2"><label class="form-label" for="M_@f">@System.Text.RegularExpressions.Regex.Replace(f, "(?<!^)([A-Z])", " $1")</label>
+@Html.Editor("M." + f, new { htmlAttributes = new { @class = "form-control" } })
+@Html.ValidationMessage("M." + f, null, new { @class = "text-danger" })</div> }
+<label class="form-label">Supplier</label>
+<select asp-for="M.SupplierId" asp-items="Model.Suppliers" class="form-select mb-3"><option value="">None</option></select>
+<button class="btn btn-success">Save medicine</button>
+@if (Model.M.Id != 0 && User.IsInRole("Admin")) { <button class="btn btn-outline-danger" asp-page-handler="Delete" formnovalidate data-confirm="Delete this medicine?">Delete medicine</button> }
+</form>

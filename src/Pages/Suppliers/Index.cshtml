@@ -1,0 +1,10 @@
+@page
+@model SuppliersModel
+@{ ViewData["Sorts"] = new[] { "name", "contact" }; }
+<h1 class="h3">Suppliers</h1>
+<a class="btn btn-success mb-2" asp-page="Edit">Add supplier</a>
+<partial name="_Search" model="Model" view-data="ViewData" />
+<div class="table-responsive"><table class="table"><tr><th>Name</th><th>Contact</th><th>Address</th><th>Email</th><th>Phone</th><th></th></tr>
+@foreach (var s in Model.Items) { <tr><td>@s.Name</td><td>@s.Contact</td><td>@s.Address</td><td>@s.Email</td><td>@s.Phone</td><td><a asp-page="Edit" asp-route-id="@s.Id">Edit</a></td></tr> }
+</table></div>
+<partial name="_Pager" model="Model" />

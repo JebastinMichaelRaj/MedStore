@@ -1,0 +1,10 @@
+@page
+@model InvoicesModel
+@{ ViewData["Sorts"] = new[] { "date", "total" }; }
+<h1 class="h3">Invoices</h1>
+<a class="btn btn-success mb-2" asp-page="New">New invoice</a>
+<partial name="_Search" model="Model" view-data="ViewData" />
+<table class="table"><tr><th>Number</th><th>Date</th><th>Customer</th><th>Total</th></tr>
+@foreach (var i in Model.Items) { <tr><td><a asp-page="View" asp-route-id="@i.Id">@i.Id</a></td><td>@i.CreatedAt.ToString("g")</td><td>@i.Customer</td><td>@i.Total.ToString("0.00")</td></tr> }
+</table>
+<partial name="_Pager" model="Model" />

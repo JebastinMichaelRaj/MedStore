@@ -1,0 +1,9 @@
+@page
+@model NewInvoiceModel
+<h1 class="h3">New invoice</h1>
+<form method="post"><div asp-validation-summary="All" class="text-danger"></div>
+<input asp-for="Customer" class="form-control mb-3" maxlength="100" placeholder="Customer name (optional)">
+@for (var i = 0; i < Model.Lines.Count; i++) {
+<div class="row g-2 mb-2"><div class="col-9"><select asp-for="Lines[i].MedicineId" asp-items="Model.Options" class="form-select"><option value="">Select medicine</option></select></div>
+<div class="col-3"><input asp-for="Lines[i].Quantity" class="form-control" placeholder="Qty"></div></div> }
+<button class="btn btn-success" data-confirm="Confirm this sale? Stock will be reduced.">Confirm sale</button></form>

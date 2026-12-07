@@ -1,0 +1,8 @@
+@model ListModel
+@{ var sorts = (string[])ViewData["Sorts"]; }
+<form method="get" class="d-flex gap-2 mb-3">
+<input name="q" value="@Model.Q" class="form-control" placeholder="Search">
+<select name="sort" class="form-select w-auto" aria-label="Sort by">
+@foreach (var s in sorts) { <option value="@s" selected="@(Model.Sort == s)">Sort: @s</option> }
+</select>
+<button class="btn btn-outline-success">Apply</button></form>

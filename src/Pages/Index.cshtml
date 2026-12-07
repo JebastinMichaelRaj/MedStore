@@ -1,0 +1,17 @@
+@page
+@model AlertsModel
+<h1 class="h3">Dashboard and expiry alerts</h1>
+<p><span class="badge text-bg-danger">Expired: @Model.Expired</span>
+<span class="badge text-bg-warning">Expiring in @Model.Days days: @Model.Expiring</span>
+<span class="badge text-bg-secondary">Low stock: @Model.Low</span></p>
+<form method="get" class="d-flex gap-2 mb-3"><input name="q" value="@Model.Q" class="form-control" placeholder="Medicine name">
+<input type="number" name="days" value="@Model.Days" min="1" max="3650" class="form-control w-auto" aria-label="Expiry window in days">
+<select name="sort" class="form-select w-auto" aria-label="Sort by"><option value="expiry">Expiry</option><option value="stock" selected="@(Model.Sort == "stock")">Stock</option></select>
+<button class="btn btn-outline-success">Apply</button></form>
+<div class="table-responsive"><table class="table"><tr><th>Medicine</th><th>Batch</th><th>Expiry</th><th>Stock / reorder</th><th>Alert</th></tr>
+@foreach (var m in Model.Items) {
+<tr><td>@m.Name</td><td>@m.BatchNumber</td><td>@m.ExpiryDate.ToString("dd MMM yyyy")</td><td>@m.Quantity / @m.ReorderLevel</td>
+<td>@if (m.ExpiryDate < DateTime.Today) { <span class="badge text-bg-danger">Expired</span> } else if (m.ExpiryDate <= DateTime.Today.AddDays(Model.Days.Value)) { <span class="badge text-bg-warning">Expiring</span> }
+@if (m.Quantity <= m.ReorderLevel) { <span class="badge text-bg-secondary">Low stock</span> }</td></tr> }
+</table></div>
+<partial name="_Pager" model="Model" />

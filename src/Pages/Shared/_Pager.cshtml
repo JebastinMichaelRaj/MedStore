@@ -1,0 +1,7 @@
+@model ListModel
+@{ var days = Context.Request.Query["days"].ToString(); var url = $"?q={Uri.EscapeDataString(Model.Q ?? "")}&sort={Uri.EscapeDataString(Model.Sort ?? "")}&days={Uri.EscapeDataString(days)}&p="; }
+<div class="d-flex gap-3 d-print-none">
+@if (Model.P > 1) { <a href="@(url + (Model.P - 1))">Previous</a> }
+<span>Page @Model.P of @Model.Pages</span>
+@if (Model.P < Model.Pages) { <a href="@(url + (Model.P + 1))">Next</a> }
+</div>
