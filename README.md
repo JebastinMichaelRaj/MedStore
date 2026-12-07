@@ -38,3 +38,15 @@ Simple CRUD uses the DbContext directly from page models.
 
 ## Not included
 EF migrations, supplier purchase history, a user management screen, automated tests.
+
+
+
+
+<img width="1100" height="640" alt="7-suppliers" src="https://github.com/user-attachments/assets/46386e34-81ce-45c7-9fa5-8fb35a57d5fe" />
+<img width="1100" height="640" alt="6-expiry-filter" src="https://github.com/user-attachments/assets/860779fc-a115-439a-9f35-a0c2b4afd43e" />
+<img width="1100" height="640" alt="5-invoice" src="https://github.com/user-attachments/assets/944d6b22-e645-4863-a63d-af5bcb14f007" />
+<img width="1100" height="640" alt="4-billing" src="https://github.com/user-attachments/assets/73a0bc69-f2f8-4c49-9de2-cc6fcb30abcc" />
+<img width="1100" height="640" alt="3-medicine-form" src="https://github.com/user-attachments/assets/6a9510eb-66a6-4d9a-8158-9f4f46672baf" />
+<img width="1100" height="640" alt="2-medicine-list" src="https://github.com/user-attachments/assets/086c5a20-c77f-4f9f-89cc-f0949afaa4dc" />
+<img width="1100" height="640" alt="1-dashboard" src="https://github.com/user-attachments/assets/313d6aff-66f9-430d-8b69-4fea8ab99cc4" />
+
